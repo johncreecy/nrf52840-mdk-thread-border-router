@@ -33,14 +33,20 @@ Apply them with `sudo sysctl -p` and the file names, or reboot.
 ```
 sudo mkdir -p /etc/otbr
 sudo cp otbr-env.list.example /etc/otbr/otbr-env.list
+sudo nano /etc/otbr/otbr-env.list
+```
+
+Set `OT_INFRA_IF` to the LAN interface. The REST API is only reachable from this computer unless you uncomment `OT_REST_LISTEN_ADDR`, which Home Assistant on another computer needs. The API has no login, and anyone who can reach it can read or change the Thread network.
+
+Then start it:
+
+```
 sudo ./run-otbr.sh
 ```
 
 There is also a `docker-compose.yml` with the same settings, for `docker compose up -d`. It has not been tested, and it needs the `docker compose` command, which Debian's `docker.io` package does not include.
 
 The image is pinned to the digest that was tested. To try a newer one, set `OTBR_IMAGE` for the script, or change the `image:` line in the compose file.
-
-Edit `/etc/otbr/otbr-env.list` first: set `OT_INFRA_IF` to the LAN interface. The example makes the REST API reachable from the whole LAN. It has no login, and anyone who can reach it can read or change the Thread network, so remove that line if nothing else needs it.
 
 ## 4. Check it
 
@@ -55,7 +61,7 @@ Before a network is configured, `state` says `disabled`. `rcp version` should sh
 
 ## 5. Joining a network
 
-This repository does not cover forming or joining a Thread network. What worked here: Home Assistant's OpenThread Border Router integration, pointed at `http://<host>:8081`, configured the border router onto Home Assistant's preferred Thread network, and the border router then attached to that network (first as a child, a few minutes later as a router).
+This repository does not cover forming or joining a Thread network. What worked here: Home Assistant's OpenThread Border Router integration, pointed at `http://<host>:8081` (with `OT_REST_LISTEN_ADDR` set, see step 3), configured the border router onto Home Assistant's preferred Thread network, and the border router then attached to that network (first as a child, a few minutes later as a router).
 
 ## Stopping it
 

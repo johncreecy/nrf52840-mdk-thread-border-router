@@ -11,7 +11,7 @@ OT_THREAD_IF=wpan0
 # OpenThread log level, 0 to 7.
 OT_LOG_LEVEL=5
 
-# Makes the REST API reachable from other computers on the LAN, for example
-# Home Assistant. The API has no login, so leave this line out to keep it on
-# this computer only.
-OT_REST_LISTEN_ADDR=0.0.0.0
+# Uncomment to make the REST API reachable from other computers on the LAN, for
+# example Home Assistant. The API has no login: anyone who can reach it can read
+# or change the Thread network.
+#OT_REST_LISTEN_ADDR=0.0.0.0

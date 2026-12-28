@@ -1,8 +1,8 @@
-# nrf52840-mdk-dongle-firmware
+# nrf52840-mdk-thread-border-router
 
-Firmware builds for the Makerdiary nRF52840 MDK USB Dongle. The only tool you need is Docker.
+Docker containers to build Thread radio firmware for the Makerdiary nRF52840 MDK USB Dongle, and to run an OpenThread border router with it. The only tool you need is Docker.
 
-Right now there is one: `thread-rcp/`, which turns the dongle into the radio for a Thread border router.
+This is a personal project that I work on occasionally. Updates, fixes and replies may be slow or may not happen.
 
 Tested on one dongle and one setup. Not a long-term test.
 
@@ -40,6 +40,8 @@ See [thread-rcp/otbr](thread-rcp/otbr/README.md) for running it with an OpenThre
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE). The build downloads OpenThread, Nordic's nRF5 code and Microsoft's UF2 tools, which keep their own licenses.
+
+This project is not affiliated with Makerdiary, Nordic Semiconductor or OpenThread.
 
 ## How it is built
 
