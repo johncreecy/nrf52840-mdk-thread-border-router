@@ -37,6 +37,10 @@ See [thread-rcp/otbr](thread-rcp/otbr/README.md) for running it with an OpenThre
 - Versions are pinned in `thread-rcp/Dockerfile`.
 - Never commit Thread network keys or anything about your own network.
 
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). The build downloads OpenThread, Nordic's nRF5 code and Microsoft's UF2 tools, which keep their own licenses.
+
 ## How it is built
 
 AI tooling is used heavily in the development of this project. The maintainer still drives the design, reviews and refines every set of changes, and validates them on real hardware that the maintainer uses.
