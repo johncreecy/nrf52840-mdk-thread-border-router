@@ -1,0 +1,29 @@
+# The same settings as run-otbr.sh, kept in a file.
+# NOT TESTED yet. run-otbr.sh is the one that was run on a real setup.
+#
+# Needs the `docker compose` command, which Debian's docker.io package does
+# not include.
+#
+# Edit /etc/otbr/otbr-env.list first (copy otbr-env.list.example there).
+# The image is pinned to the digest that was tested.
+
+services:
+  otbr:
+    image: openthread/border-router@sha256:bf4c90f23032478f2fb39ff78c163e176e29b9bacea9023e2a73625e095f4371
+    container_name: otbr
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - /var/lib/otbr:/data
+    env_file:
+      - /etc/otbr/otbr-env.list
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
