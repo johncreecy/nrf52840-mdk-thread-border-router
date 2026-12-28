@@ -1,0 +1,7 @@
+out/
+backup/
+*.hex
+*.uf2
+*.elf
+*.bin
+.DS_Store
